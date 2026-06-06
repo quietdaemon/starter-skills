@@ -2,7 +2,7 @@
 name: nightly-reflection
 description: "Read and summarize the nightly self-review logs a reflection cron writes about your assistant's recent activity. Use when the user asks what the assistant 'noticed', for recent reflections / self-reviews, or whether any patterns showed up."
 version: 1.0.0
-author: kyle-welch
+author: quietdaemon
 license: MIT
 platforms: [linux, macos]
 metadata:

@@ -14,7 +14,7 @@ marked `<LIKE_THIS>`.
 > battle-tested build — a fully self-hosted Telegram AI assistant with MCP
 > integrations, cron automations, multi-model delegation, and an ops runbook of
 > every failure mode I hit and fixed. If you want the whole thing end-to-end,
-> see **[the full guide + kit »](https://quietdaemon.gumroad.com)**. *(coming soon)*
+> see **[the full guide + kit »](https://quietdaemon.gumroad.com)** — now available.
 
 > Part of **quietdaemon** — tools for assistants that run quietly on your own box.
 

@@ -2,7 +2,7 @@
 name: agent-backup
 description: "Mirror your AI assistant's live config (skills, persona, settings, custom plugins) to a private git remote. Run on a schedule via cron — secrets and runtime state are excluded by an allowlist .gitignore. Use when asked for a manual backup, or when a backup cron fires."
 version: 1.0.0
-author: kyle-welch
+author: quietdaemon
 license: MIT
 platforms: [linux, macos]
 metadata:

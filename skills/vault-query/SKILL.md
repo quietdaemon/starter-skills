@@ -2,7 +2,7 @@
 name: vault-query
 description: "Search a local Markdown / Obsidian 'second brain' vault via an MCP filesystem server, with freshness and search-scope gotchas handled. Use when the user asks about their notes, knowledge base, documented decisions, references, or 'what do I know about X?'"
 version: 1.0.0
-author: kyle-welch
+author: quietdaemon
 license: MIT
 platforms: [linux, macos]
 prerequisites:

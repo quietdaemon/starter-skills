@@ -2,7 +2,7 @@
 name: idea-inbox
 description: "Instantly capture an idea, task, or note into a backlog file and commit it — capture-first, zero friction. Use when the user says /idea ..., add idea: ..., capture this, log this, or tosses out a concept they don't want to lose."
 version: 1.0.0
-author: kyle-welch
+author: quietdaemon
 license: MIT
 platforms: [linux, macos]
 metadata:
