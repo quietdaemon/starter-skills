@@ -1,7 +1,7 @@
 ---
 name: agent-backup
 description: "Mirror your AI assistant's live config (skills, persona, settings, custom plugins) to a private git remote. Run on a schedule via cron — secrets and runtime state are excluded by an allowlist .gitignore. Use when asked for a manual backup, or when a backup cron fires."
-version: 1.0.0
+version: 1.0.1
 author: quietdaemon
 license: MIT
 platforms: [linux, macos]
@@ -48,6 +48,8 @@ Tune these to your setup. The pattern that matters: **default-deny, then allow.*
 # Default deny everything…
 /*
 # …then re-allow only what you intend to back up:
+# (this file too, or a restored copy has no rules and the next backup takes .env)
+!/.gitignore
 !skills/
 !scripts/
 !config.yaml
@@ -81,10 +83,36 @@ Clean run with nothing to do:
 Failure:
 
 ```json
-{"ok": false, "error": "...", "stage": "commit|push"}
+{"ok": false, "error": "...", "stage": "safety|commit|push"}
 ```
 
 See [`backup.sh`](backup.sh) for a ready-to-adapt implementation.
+
+## Restoring
+
+1. Clone the backup into your agent's home.
+2. **Check that `.gitignore` is there before you add the secrets file.** Backups made
+   with version 1.0.0 of this skill left it out. If it is missing, put the rules
+   above back first.
+3. Re-create the secrets file by hand from your password manager.
+4. Run `git check-ignore -v .env`. It must print a rule. If it prints nothing, stop
+   and fix `.gitignore` before the next backup runs.
+
+If you ever restored from a 1.0.0 backup, check whether a secret was committed:
+
+```bash
+git log --all --oneline -- .env auth.json    # no output = never committed
+```
+
+If it prints a commit, treat every key in that file as exposed, even in a private
+repo, and replace them with your providers. Then put `.gitignore` back and stop
+tracking everything it excludes (your files stay on disk):
+
+```bash
+git rm -r -q --cached . && git add -A && git status
+```
+
+The old commits still hold the old keys, which is why the keys have to be replaced.
 
 ## Cron
 
@@ -97,6 +125,11 @@ tokens — the script does the work, its stdout is the result.
 - **Use an allowlist `.gitignore`, not a denylist.** A denylist fails open — the
   day you add a new secret file you forgot to exclude, it ships. An allowlist
   fails closed.
+- **Keep `!/.gitignore` in the list.** The deny-everything rule hides the rules file
+  itself. Without that line a restored copy has no rules, and the next backup
+  commits your secrets file.
+- **Keep keys out of `scripts/`.** That folder is backed up, so scripts should read
+  secrets from the environment.
 - **Never name a file `.gitignore` inside a skill subfolder** if you keep a
   template of these rules in another repo — git will treat it as nested,
   scope-limited rules. Store the template under a different name (e.g.

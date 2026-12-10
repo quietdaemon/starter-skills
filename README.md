@@ -27,6 +27,16 @@ marked `<LIKE_THIS>`.
 | [`vault-query`](skills/vault-query/) | Let your assistant search a local Markdown/Obsidian "second brain" via an MCP filesystem server — with the freshness + search-scope gotchas already solved. |
 | [`nightly-reflection`](skills/nightly-reflection/) | Read and summarize the nightly self-review logs a reflection cron writes, so your assistant can learn from its own patterns over time. |
 
+## Security fix: `agent-backup` 1.0.1 (2026-12-10)
+
+Version 1.0.0 did not back up its own `.gitignore`. If you restored from one of those
+backups and put your `.env` back, the next backup could commit it. Version 1.0.1 backs
+up the rules file and refuses to run when `.env` is not ignored.
+
+If you use 1.0.0, copy the new `backup.sh` and add `!/.gitignore` to your rules. If you
+have ever restored from a backup, follow [Restoring](skills/agent-backup/SKILL.md#restoring)
+to check whether a key was committed.
+
 ## How to use a skill
 
 1. Copy the skill's folder into your agent's skills directory

@@ -12,6 +12,7 @@ set -uo pipefail
 
 AGENT_HOME="${AGENT_HOME:-$HOME/.your-agent}"   # <-- set this
 BRANCH="${BRANCH:-main}"
+SECRETS_FILE="${SECRETS_FILE:-.env}"           # must be ignored by git, or the backup stops
 
 emit() { printf '%s\n' "$1"; }
 
@@ -19,6 +20,14 @@ cd "$AGENT_HOME" 2>/dev/null || { emit '{"ok": false, "error": "AGENT_HOME not f
 
 # Optional: rsync in any out-of-tree plugin source here before committing.
 # rsync -a --delete <PLUGIN_SRC>/ "$AGENT_HOME/plugins/<name>/" 2>/dev/null || true
+
+# Safety stop: never commit unless git is ignoring the secrets file. This catches a
+# missing .gitignore (for example after restoring an old backup) and a secrets file
+# that is already tracked.
+if ! git check-ignore -q "$SECRETS_FILE"; then
+  emit '{"ok": false, "error": "secrets file is not ignored: restore .gitignore before backing up (see SKILL.md, Restoring)", "stage": "safety"}'
+  exit 0
+fi
 
 git add -A 2>/dev/null
 
