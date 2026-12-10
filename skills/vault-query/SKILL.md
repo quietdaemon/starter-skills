@@ -26,7 +26,7 @@ Run an MCP filesystem server scoped to your vault, e.g.:
 # in your agent's MCP config
 vault_filesystem:
   command: npx
-  args: ["-y", "@modelcontextprotocol/server-filesystem", "<VAULT_PATH>"]
+  args: ["-y", "@modelcontextprotocol/server-filesystem@2.4.2", "--read-only", "<VAULT_PATH>"]
 ```
 
 This exposes `mcp_vault_filesystem_*` tools (read/search/list). If your vault is
